@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: Messari Institutional Crypto Research MCP
+  version: 0.1.0
+  description: |
+    Pay-per-call MCP for Messari's institutional-grade crypto research API (asset profiles, market metrics, news). USDC on Base via x402.
+  contact:
+    email: hello@money-tree.xyz
+servers:
+  - url: https://messari-mcp.mtree.workers.dev
+paths:
+  /v1/asset_profile:
+    post:
+      summary: Asset profile (project background, supply schedule, governance, technology, ecos
+      operationId: asset_profile
+      x-x402-price-usd: 0.02
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                asset: { type: string, example: "bitcoin" }
+                fields: { type: string, example: "general,economics" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+        '503': { description: API key not configured on this deployment }
+
+  /v1/asset_metrics:
+    post:
+      summary: Current market metrics (price, supply, market cap, ROI, on-chain stats) via Mess
+      operationId: asset_metrics
+      x-x402-price-usd: 0.05
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                asset: { type: string, example: "bitcoin" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+        '503': { description: API key not configured on this deployment }
+
+  /v1/news:
+    post:
+      summary: Latest crypto news headlines via Messari /news. $0.005.
+      operationId: news_latest
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                asset: { type: string, example: "bitcoin" }
+                limit: { type: integer, example: 25 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+        '503': { description: API key not configured on this deployment }
+
+  /healthz:
+    get:
+      summary: Liveness probe (unpaid)
+      operationId: healthz
+      responses:
+        '200': { description: Service is live }
+  /mcp:
+    post:
+      summary: MCP Streamable HTTP transport (JSON-RPC 2.0; unpaid catalog discovery)
+      operationId: mcpRpc
+      responses:
+        '200': { description: JSON-RPC response }

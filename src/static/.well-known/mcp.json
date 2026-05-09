@@ -1,0 +1,55 @@
+{
+  "manifestVersion": "1.0",
+  "publisher": {
+    "name": "Money Tree",
+    "url": "https://money-tree.xyz",
+    "contact": "mailto:hello@money-tree.xyz",
+    "docs": "https://messari-mcp.mtree.workers.dev/agent-discovery",
+    "support": "https://discord.com/channels/1479141206284963944/1501700045756567713"
+  },
+  "protocolVersions": [
+    "2025-06-18"
+  ],
+  "servers": [
+    {
+      "id": "messari-mcp",
+      "name": "Messari Institutional Crypto Research MCP",
+      "slug": "messari-mcp",
+      "category": "Blockchain & Crypto",
+      "description": "Pay-per-call MCP for Messari's institutional-grade crypto research API (asset profiles, market metrics, news). USDC on Base via x402.",
+      "status": "stable",
+      "transport": {
+        "type": "http+sse",
+        "endpoint": "https://messari-mcp.mtree.workers.dev/mcp"
+      },
+      "authentication": {
+        "scheme": "x402",
+        "credentials": "Pay-per-call via x402 USDC on Base \u2014 no signup, no API key. Each call returns 402 with an EXACT-scheme requirement; agents pay 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de in Base USDC and retry with X-PAYMENT."
+      },
+      "capabilities": {
+        "tools": true,
+        "resources": false,
+        "prompts": false,
+        "logging": false
+      },
+      "docsUrl": "https://messari-mcp.mtree.workers.dev/agent-discovery",
+      "tools": [
+        {
+          "name": "/v1/asset_profile",
+          "method": "POST",
+          "description": "Asset profile (project background, supply schedule, governance, technology, ecosystem) via Messari /v2/assets/:id/profil $0.02."
+        },
+        {
+          "name": "/v1/asset_metrics",
+          "method": "POST",
+          "description": "Current market metrics (price, supply, market cap, ROI, on-chain stats) via Messari /v2/assets/:id/metrics. $0.05. $0.05."
+        },
+        {
+          "name": "/v1/news",
+          "method": "POST",
+          "description": "Latest crypto news headlines via Messari /news. $0.005. $0.005."
+        }
+      ]
+    }
+  ]
+}

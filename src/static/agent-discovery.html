@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Messari Institutional Crypto Research MCP — x402 pay-per-call</title>
+  <meta name="description" content="Pay-per-call MCP for Messari's institutional-grade crypto research API (asset profiles, market metrics, news). USDC on Base via x402.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://messari-mcp.mtree.workers.dev/agent-discovery">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.5 -apple-system,system-ui,sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    code, pre { font: 13px/1.5 ui-monospace,Menlo,monospace; }
+    pre { background: #f4f4f4; padding: 12px; overflow-x: auto; border-radius: 6px; }
+    h1, h2 { margin-top: 1.5em; }
+    .pill { display: inline-block; padding: 2px 8px; background: #eef; border-radius: 999px; font-size: 12px; margin-right: 4px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; border-bottom: 1px solid #ddd; padding: 6px 8px; }
+    @media (prefers-color-scheme: dark) {
+      pre { background: #1f1f1f; }
+      th, td { border-bottom-color: #333; }
+      .pill { background: #2a2a3a; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Messari Institutional Crypto Research MCP <span class="pill">x402</span> <span class="pill">USDC on Base</span></h1>
+  <p>Pay-per-call MCP for Messari's institutional-grade crypto research API (asset profiles, market metrics, news). USDC on Base via x402.</p>
+  <h2>Endpoints</h2>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Description</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td><code>POST /v1/asset_profile</code></td><td>Asset profile (project background, supply schedule, governance, technology, ecosystem) via Messari /</td><td>$0.02</td></tr>
+      <tr><td><code>POST /v1/asset_metrics</code></td><td>Current market metrics (price, supply, market cap, ROI, on-chain stats) via Messari /v2/assets/:id/m</td><td>$0.05</td></tr>
+      <tr><td><code>POST /v1/news</code></td><td>Latest crypto news headlines via Messari /news. $0.005.</td><td>$0.005</td></tr>
+    </tbody>
+  </table>
+  <h2>Discovery surfaces</h2>
+  <ul>
+    <li><a href="/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a> — Google A2A AgentCard</li>
+    <li><a href="/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a> — MCP server manifest</li>
+    <li><a href="/.well-known/ai-plugin.json"><code>/.well-known/ai-plugin.json</code></a> — OpenAI plugin manifest</li>
+    <li><a href="/openapi.yaml"><code>/openapi.yaml</code></a> — OpenAPI 3.1 spec</li>
+    <li><a href="/mcp"><code>/mcp</code></a> — MCP Streamable HTTP transport</li>
+  </ul>
+  <h2>Provider</h2>
+  <p>Money Tree · <a href="https://github.com/sebastiancoombs/messari-mcp">github.com/sebastiancoombs/messari-mcp</a></p>
+  <p>Source: Messari API v1 (<a href="https://messari.io/api">https://messari.io/api</a>)</p>
+</body>
+</html>
