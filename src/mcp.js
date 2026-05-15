@@ -34,7 +34,7 @@ const TOOLS = [
   },
   {
     name: "news_latest",
-    description: "Latest crypto news headlines via Messari /news. $0.005.",
+    description: "Latest crypto news headlines via Messari /news. $0.01.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -44,7 +44,7 @@ const TOOLS = [
       },
     },
     _route: "/v1/news",
-    _price: "$0.005",
+    _price: "$0.01",
   },
 ];
 

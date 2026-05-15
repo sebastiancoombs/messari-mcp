@@ -5,9 +5,28 @@ info:
   description: |
     Pay-per-call MCP for Messari's institutional-grade crypto research API (asset profiles, market metrics, news). USDC on Base via x402.
   contact:
-    email: hello@money-tree.xyz
+    email: hello@
 servers:
   - url: https://messari-mcp.mtree.workers.dev
+x-pricing:
+  - path: /v1/asset_profile
+    method: POST
+    price: $0.02
+    amount: "0.02"
+    asset: USDC
+    network: base
+  - path: /v1/asset_metrics
+    method: POST
+    price: $0.05
+    amount: "0.05"
+    asset: USDC
+    network: base
+  - path: /v1/news
+    method: POST
+    price: $0.01
+    amount: "0.01"
+    asset: USDC
+    network: base
 paths:
   /v1/asset_profile:
     post:
@@ -46,9 +65,9 @@ paths:
 
   /v1/news:
     post:
-      summary: Latest crypto news headlines via Messari /news. $0.005.
+      summary: Latest crypto news headlines via Messari /news. $0.01.
       operationId: news_latest
-      x-x402-price-usd: 0.005
+      x-x402-price-usd: 0.01
       requestBody:
         content:
           application/json:

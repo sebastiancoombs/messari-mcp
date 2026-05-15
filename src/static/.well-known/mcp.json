@@ -1,9 +1,9 @@
 {
   "manifestVersion": "1.0",
   "publisher": {
-    "name": "Money Tree",
-    "url": "https://money-tree.xyz",
-    "contact": "mailto:hello@money-tree.xyz",
+    "name": "",
+    "url": "",
+    "contact": "mailto:hello@",
     "docs": "https://messari-mcp.mtree.workers.dev/agent-discovery",
     "support": "https://discord.com/channels/1479141206284963944/1501700045756567713"
   },
@@ -47,7 +47,7 @@
         {
           "name": "/v1/news",
           "method": "POST",
-          "description": "Latest crypto news headlines via Messari /news. $0.005. $0.005."
+          "description": "Latest crypto news headlines via Messari /news. $0.01. $0.01."
         }
       ]
     }

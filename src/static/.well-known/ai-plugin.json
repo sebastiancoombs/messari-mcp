@@ -12,6 +12,6 @@
     "url": "https://messari-mcp.mtree.workers.dev/openapi.yaml"
   },
   "logo_url": "https://messari-mcp.mtree.workers.dev/agent-discovery",
-  "contact_email": "hello@money-tree.xyz",
-  "legal_info_url": "https://money-tree.xyz/legal"
+  "contact_email": "hello@",
+  "legal_info_url": "/legal"
 }

@@ -2,10 +2,6 @@
   "name": "Messari Institutional Crypto Research MCP",
   "description": "Pay-per-call MCP for Messari's institutional-grade crypto research API (asset profiles, market metrics, news). USDC on Base via x402.",
   "url": "https://messari-mcp.mtree.workers.dev",
-  "provider": {
-    "organization": "Money Tree",
-    "url": "https://money-tree.xyz"
-  },
   "version": "0.1.0",
   "documentationUrl": "https://messari-mcp.mtree.workers.dev/agent-discovery",
   "capabilities": {
@@ -29,7 +25,7 @@
     {
       "id": "asset-profile",
       "name": "Asset Profile ($0.02)",
-      "description": "Asset profile (project background, supply schedule, governance, technology, ecosystem) via Messari /v2/assets/:id/profile. $0.02.",
+      "description": "Asset profile (project background, supply schedule, governance, technology, ecosystem) via Messari /v2/assets/:id/profile. $0.02. Pay-per-call USDC on Base via x402 \u2014 no signup, no API key. Multichain support (Base/Ethereum/Arbitrum/Optimism/Polygon) where the upstream API exposes it. Each call returns a 402 envelope; agents pay and retry with X-PAYMENT.",
       "tags": [
         "crypto",
         "research",
@@ -38,7 +34,10 @@
         "metrics",
         "news"
       ],
-      "examples": [],
+      "examples": [
+        "Get Messari's qualitative profile for 'solana' \u2014 overview, technology, team.",
+        "Fetch general/profile data for 'chainlink' \u2014 token economics + governance."
+      ],
       "inputModes": [
         "application/json"
       ],
@@ -49,7 +48,7 @@
     {
       "id": "asset-metrics",
       "name": "Asset Metrics ($0.05)",
-      "description": "Current market metrics (price, supply, market cap, ROI, on-chain stats) via Messari /v2/assets/:id/metrics. $0.05.",
+      "description": "Current market metrics (price, supply, market cap, ROI, on-chain stats) via Messari /v2/assets/:id/metrics. $0.05. Pay-per-call USDC on Base via x402 \u2014 no signup, no API key. Multichain support (Base/Ethereum/Arbitrum/Optimism/Polygon) where the upstream API exposes it. Each call returns a 402 envelope; agents pay and retry with X-PAYMENT.",
       "tags": [
         "crypto",
         "research",
@@ -58,7 +57,10 @@
         "metrics",
         "news"
       ],
-      "examples": [],
+      "examples": [
+        "Get Messari market data + supply + ROI metrics for 'bitcoin'.",
+        "Fetch Messari's quantitative metrics for 'ethereum' (mcap, supply, ROI)."
+      ],
       "inputModes": [
         "application/json"
       ],
@@ -68,8 +70,8 @@
     },
     {
       "id": "news-latest",
-      "name": "News Latest ($0.005)",
-      "description": "Latest crypto news headlines via Messari /news. $0.005.",
+      "name": "News Latest ($0.01)",
+      "description": "Latest crypto news headlines via Messari /news. $0.01. Pay-per-call USDC on Base via x402 \u2014 no signup, no API key. Multichain support (Base/Ethereum/Arbitrum/Optimism/Polygon) where the upstream API exposes it. Each call returns a 402 envelope; agents pay and retry with X-PAYMENT.",
       "tags": [
         "crypto",
         "research",
@@ -78,7 +80,10 @@
         "metrics",
         "news"
       ],
-      "examples": [],
+      "examples": [
+        "Get the latest 25 Messari news items across crypto markets.",
+        "Stream the most recent crypto headlines from Messari for an agent feed."
+      ],
       "inputModes": [
         "application/json"
       ],
